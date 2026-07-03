@@ -7,20 +7,26 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="apex-theme.css">
   <style>
-    /* body{background:#f7f7fb;color:#111827;font-family:Arial,sans-serif} */
-    .checkout-wrap{max-width:1120px;margin:0 auto;padding:120px 24px 56px}
-    .checkout-title{font-size:2rem;font-weight:800;margin-bottom:24px;color:#111827}
-    .checkout-grid{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
-    .panel{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:22px}
+    body{overflow-x:hidden;}
+    .checkout-wrap{max-width:1120px;margin:0 auto;padding:120px 24px 56px;width:100%}
+    .checkout-title{font-size:2rem;font-weight:800;margin-bottom:24px;color:var(--color-text,#F0EDFF)}
+    .checkout-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:28px;align-items:start}
+    .panel{background:var(--color-surface,#141629);border:1px solid var(--color-border,#2A2D4A);border-radius:var(--radius-lg,18px);padding:28px;box-shadow:var(--shadow-card,0 4px 24px rgba(0,0,0,.45));transition:border-color .26s,box-shadow .26s,transform .26s;min-width:0}
+    .panel:hover{border-color:var(--color-primary,#7B2FFF);box-shadow:var(--glow-primary,0 0 20px rgba(123,47,255,.35)),var(--shadow-card,0 4px 24px rgba(0,0,0,.45));transform:translateY(-2px)}
     .field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
-    .field label{font-weight:700;font-size:.9rem}
-    .field input,.field textarea,.field select{border:1px solid #d1d5db;border-radius:8px;padding:12px;font:inherit}
-    .summary-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eef0f4}
-    .summary-item img{width:64px;height:64px;object-fit:contain;background:#f3f4f6;border-radius:8px}
-    .summary-row{display:flex;justify-content:space-between;margin:12px 0}
-    .summary-total{font-size:1.2rem;font-weight:800;border-top:2px solid #e5e7eb;padding-top:14px}
+    .field label{font-weight:700;font-size:.9rem;color:var(--color-text,#F0EDFF)}
+    .field input,.field textarea,.field select{border:1px solid var(--color-border,#2A2D4A);border-radius:10px;padding:12px;font:inherit;background:var(--color-surface-2,#1E2038);color:var(--color-text,#F0EDFF);outline:none;transition:border-color .2s,box-shadow .2s,background .2s;width:100%}
+    .field input::placeholder,.field textarea::placeholder{color:var(--color-text-muted,#8B8FAD)}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--color-primary,#7B2FFF);box-shadow:0 0 0 3px rgba(123,47,255,.16);background:var(--color-bg,#0D0F1A)}
+    .summary-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--color-border,#2A2D4A);color:var(--color-text-muted,#8B8FAD);min-width:0}
+    .summary-item strong{display:block;color:var(--color-text,#F0EDFF);line-height:1.35;overflow-wrap:anywhere}
+    .summary-item img{width:64px;height:64px;object-fit:contain;background:var(--color-surface-2,#1E2038);border:1px solid var(--color-border,#2A2D4A);border-radius:8px;flex-shrink:0}
+    .summary-row{display:flex;justify-content:space-between;gap:14px;margin:12px 0;color:var(--color-text-muted,#8B8FAD)}
+    .summary-total{font-size:1.2rem;font-weight:800;border-top:2px solid var(--color-border,#2A2D4A);padding-top:14px;color:var(--color-text,#F0EDFF)}
     .place-order{width:100%;justify-content:center;margin-top:16px}
-    @media(max-width:850px){.checkout-grid{grid-template-columns:1fr}.checkout-wrap{padding-top:96px}}
+    .checkout-summary-title{font-size:1.2rem;margin-bottom:12px;color:var(--color-text,#F0EDFF);font-weight:800}
+    @media(max-width:850px){.checkout-grid{grid-template-columns:1fr}.checkout-wrap{padding:104px 16px 44px}.panel{padding:22px}.checkout-title{font-size:1.65rem}}
+    @media(max-width:420px){.checkout-wrap{padding-inline:12px}.panel{padding:18px}.summary-item{align-items:flex-start}.summary-item img{width:54px;height:54px}}
   </style>
 </head>
 <body>
@@ -47,7 +53,7 @@
         <button class="btn btn-p place-order" type="submit">Place Order</button>
       </form>
       <aside class="panel">
-        <h2 style="font-size:1.2rem;margin-bottom:12px;color:#111827">Order Summary</h2>
+        <h2 class="checkout-summary-title">Order Summary</h2>
         <div id="checkoutItems"></div>
         <div id="checkoutTotals"></div>
       </aside>
