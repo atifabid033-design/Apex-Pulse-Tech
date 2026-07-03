@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - ApexPulse Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="apex-theme.css" />
+  <style>
+    .faq-section .apex-testimonials__grid + .apex-testimonials__grid {
+      margin-top: var(--space-5);
+    }
+
+    .faq-section .apex-review-card {
+      min-height: 100%;
+    }
+
+    .faq-section .apex-review-card__stars {
+      color: var(--color-text);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 560px) {
+      .faq-section {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-taj">ApexPulse</span>
+      <span class="logo-mahal">Tech</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="About-us.html">About Us</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+      <li><a href="FAQ.html" class="active">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="cartButton" type="button" aria-label="Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="21" r="1"></circle>
+          <circle cx="19" cy="21" r="1"></circle>
+          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+    </div>
+  </nav>
+
+  <main>
+    <section class="apex-hero" aria-label="Products hero">
+      <div class="apex-hero__inner">
+        <div class="apex-hero__eyebrow animate-on-load delay-3">We've Got Answers</div>
+        <h1 class="apex-hero__title animate-on-load delay-3" style="color: var(--color-text);">
+          Frequently Asked <br><em>Questions</em>
+        </h1>
+        <p class="apex-hero__sub animate-on-load delay-3">
+          Quick answers about ordering, delivery, warranties, product guidance, and support from ApexPulse Tech.
+        </p>
+
+      </div>
+    </section>
+
+<section class="apex-testimonials faq-section animate-on-load delay-3" aria-labelledby="reviews-heading">
+  <h2 class="apex-testimonials__title animate-on-load delay-3" id="reviews-heading" style="color: var(--color-text);">
+     Mostly <em>Asked Questions</em>
+  </h2>
+  <div class="apex-testimonials__grid">
+
+    <article class="apex-review-card animate-on-load delay-3">
+      <div class="apex-review-card__stars" aria-label="5 out of 5 stars"> How do I place an order? s</div>
+      <p class="apex-review-card__body">
+        Open the Products page, choose the item you like, and use the Order button to contact us with your request.
+      </p>
+      
+    </article>
+
+    <article class="apex-review-card animate-on-load delay-3">
+      <div class="apex-review-card__stars" aria-label="5 out of 5 stars">Do you deliver outside Karachi?</div>
+      <p class="apex-review-card__body">
+       Yes. We can arrange delivery across Pakistan, with timing confirmed when your order is placed.
+      </p>
+      
+    </article>
+
+    <article class="apex-review-card animate-on-load delay-3">
+      <div class="apex-review-card__stars animate-on-load delay-3" aria-label="4 out of 5 stars">Can you help me choose compatible products?</div>
+      <p class="apex-review-card__body animate-on-load delay-3">
+       Yes. Send us your current setup details and budget, and we will recommend suitable options.
+      </p>
+
+    </article>
+
+  </div>
+  <div class="apex-testimonials__grid">
+
+    <article class="apex-review-card animate-on-load delay-3">
+      <div class="apex-review-card__stars" aria-label="5 out of 5 stars">Do products include warranty?</div>
+      <p class="apex-review-card__body">
+       Warranty depends on the product and brand. We confirm warranty details before order completion.
+      </p>
+    </article>
+
+    <article class="apex-review-card animate-on-load delay-3">
+      <div class="apex-review-card__stars" aria-label="5 out of 5 stars">Can I request a quote?</div>
+      <p class="apex-review-card__body">
+        Yes. Use the Contact page and choose Get a Quote from the subject list.
+      </p>
+
+    </article>
+
+    <article class="apex-review-card animate-on-load delay-3">
+      <div class="apex-review-card__stars animate-on-load delay-3" aria-label="4 out of 5 stars">What payment methods are available?</div>
+      <p class="apex-review-card__body animate-on-load delay-3">
+        Payment options are confirmed at checkout or during contact, depending on your city and order size
+      </p>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CTA SECTION
+═══════════════════════════════════════════ -->
+<section class="apex-cta animate-on-load delay-3" aria-labelledby="cta-heading">
+  <div class="apex-cta__text animate-on-load delay-3">
+    <div class="apex-cta__eyebrow animate-on-load delay-3">Exclusive Deal</div>
+    <h2 class="apex-cta__title animate-on-load delay-3" id="cta-heading" style="color: var(--color-text);">Build Your Dream<br>Gaming Setup Today</h2>
+    <p class="apex-cta__sub animate-on-load delay-3">
+      Download our full price list or speak to our team directly on WhatsApp.
+      Free delivery across Karachi on orders above Rs. 5,000.
+    </p>
+  </div>
+  <div class="apex-cta__actions animate-on-load delay-3">
+    <a href="ApexPulseTech_Full_Pricelist.pdf" download class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Price List
+    </a>
+    <a href="Contact.html" class="btn-ghost">Contact Us</a>
+  </div>
+</section>
+  </main>
+
+  <footer class="apex-footer">
+    <div class="apex-footer__inner">
+      <div class="apex-footer__grid">
+
+        <div>
+          <div class="apex-footer__brand-mark" aria-hidden="true">APT</div>
+          <p class="apex-footer__desc">
+            ApexPulse Tech — Karachi's destination for gaming peripherals,
+            monitors, and accessories since 2015.
+          </p>
+          <div class="apex-footer__socials">
+            <a href="https://www.facebook.com/" class="apex-footer__social" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M18 2h-3a4 4 0 0 0-4 4v3H8v4h3v8h4v-8h3l1-4h-4V6a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/" class="apex-footer__social" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="apex-footer__col-title">Quick Links</h3>
+          <nav class="apex-footer__links" aria-label="Footer navigation">
+            <a href="index.html" class="apex-footer__link">Home</a>
+            <a href="products.html" class="apex-footer__link">Products</a>
+            <a href="Contact.html" class="apex-footer__link">Contact Us</a>
+            <a href="FAQ.html" class="apex-footer__link">FAQ</a>
+          </nav>
+        </div>
+
+        <div>
+          <h3 class="apex-footer__col-title">Contact</h3>
+          <address style="font-style:normal;display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:0.85rem;color:var(--color-text-muted);">Five Star, Karachi, Pakistan</span>
+            <span style="font-size:0.85rem;color:var(--color-text-muted);">+92 (021) 2345-6789</span>
+            <a href="mailto:service@ApexPulseTech.com" class="apex-footer__link"
+              style="color:var(--color-accent);">service@ApexPulseTech.com</a>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="apex-footer__bottom">
+        <p class="apex-footer__copy">© 2026 ApexPulse Tech. All rights reserved.</p>
+        <div class="apex-footer__bottom-links">
+          <a href="products.html" class="apex-footer__link">View Product Catalog</a>
+          <a href="products.html" class="apex-footer__link">Browse Products</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    const searchForm = document.querySelector('.search-container');
+    const cartButton = document.getElementById('cartButton');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      hamburger.classList.toggle('active', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    if (searchForm) {
+      searchForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+      });
+    }
+
+    cartButton.onclick = () => {
+      window.location = 'card.html';
+    };
+  </script>
+  <script src="ecommerce.js"></script>
+</body>
+
+</html>
