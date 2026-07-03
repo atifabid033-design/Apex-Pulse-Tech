@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Complete - ApexPulse Tech</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="apex-theme.css">
+  <style>
+    /* body{background:#f7f7fb;color:#111827;font-family:Arial,sans-serif} */
+    .done{max-width:760px;margin:0 auto;padding:130px 24px 64px;text-align:center}
+    .done-card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:34px;box-shadow:0 18px 50px rgba(15,23,42,.08)}
+    .check{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:#dcfce7;color:#15803d;font-size:44px;font-weight:900}
+    .done h1{font-size:2rem;color:#111827;margin-bottom:10px}
+    .done p{color:#4b5563;line-height:1.7}
+    .order-list{margin:24px 0;text-align:left;border-top:1px solid #e5e7eb}
+    .order-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e5e7eb;padding:12px 0}
+    .done-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo"><span class="logo-taj">ApexPulse</span><span class="logo-mahal">Tech</span></a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="Contact.html">Contact</a></li></ul>
+    <div class="nav-actions"><button class="icon-btn" id="cartButton" type="button" aria-label="Cart"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="cart-count" id="cartCount">0</span></button></div>
+  </nav>
+  <main class="done">
+    <section class="done-card">
+      <div class="check">✓</div>
+      <h1>Order placed successfully</h1>
+      <p>Thank you for shopping with ApexPulse Tech. Your order has been received and our team will contact you soon for confirmation and delivery.</p>
+      <div class="order-list" id="orderList"></div>
+      <h2 id="orderTotal" style="color:#111827"></h2>
+      <div class="done-actions">
+        <a class="btn btn-p" href="products.html">Continue Shopping</a>
+        <a class="btn btn-gp" href="index.html">Back Home</a>
+      </div>
+    </section>
+  </main>
+  <script src="ecommerce.js"></script>
+  <script>
+    let order = null;
+    try { order = JSON.parse(sessionStorage.getItem('lastOrder') || 'null'); } catch (e) {}
+    const items = order && order.cart ? order.cart : [];
+    document.getElementById('orderList').innerHTML = items.map(item => `<div class="order-row"><span>${item.name} x ${item.qty}</span><strong>Rs. ${(item.price * item.qty).toLocaleString()}</strong></div>`).join('');
+    document.getElementById('orderTotal').textContent = order ? `Total paid: Rs. ${Number(order.total).toLocaleString()}` : 'Your order is complete.';
+     // Navbar scroll effect for Products Page
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('active');
+        hamburger.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+  </script>
+</body>
+</html>

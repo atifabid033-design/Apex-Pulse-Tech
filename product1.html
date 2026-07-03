@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details – ApexPulse Tech</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="apex-theme.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #5b21b6;
+      --purple-dark: #4c1d95;
+      --purple-light: #7c3aed;
+      --purple-bg: #f3e8ff;
+      --purple-border: #e9d5ff;
+      --text-primary: #1a1a2e;
+      --text-muted: #6b7280;
+      --text-faint: #9ca3af;
+      --bg: #fbf8ff;
+      --surface: #ffffff;
+      --border: #f0e8ff;
+      --border-mid: #e5e7eb;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition: 0.2s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* body { font-family: 'Cabinet Grotesk', sans-serif; background: var(--bg); color: var(--text-primary); line-height: 1.6; } */
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    html { scroll-behavior: smooth; }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 72px;
+      background: transparent;
+      transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(20, 20, 26, 0.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(91, 33, 182, 0.2);
+    }
+    .logo { display: flex; flex-direction: column; line-height: 1; gap: 2px; }
+    .logo-name { font-size: 22px; font-weight: 800; letter-spacing: 0.1em; color: #818cf8; }
+    .logo-sub { font-size: 10px; letter-spacing: 0.35em; color: rgba(255,255,255,0.45); text-transform: uppercase; }
+
+    .nav-links { list-style: none; display: flex; gap: 32px; }
+    .nav-links a {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.7);
+      transition: color var(--transition); position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: #818cf8; transform: scaleX(0);
+      transition: transform var(--transition); transform-origin: left;
+    }
+    .nav-links a:hover { color: #c7d2fe; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      position: relative; background: transparent; border: none;
+      color: rgba(255,255,255,0.7); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      padding: 8px; border-radius: 50%;
+      transition: color var(--transition), background var(--transition);
+    }
+    .icon-btn:hover { color: #c7d2fe; background: rgba(255,255,255,0.08); }
+    .icon-btn:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+    .cart-badge {
+      position: absolute; top: 0; right: 0;
+      background: var(--purple); color: #fff;
+      font-size: 10px; font-weight: 700;
+      min-width: 16px; height: 16px; border-radius: 8px;
+      display: none; align-items: center; justify-content: center;
+      padding: 0 4px; border: 2px solid transparent;
+    }
+    .cart-badge.visible { display: flex; }
+
+    .search-form { display: flex; align-items: center; gap: 8px; }
+    .search-input {
+      width: 220px; padding: 8px 16px; font-size: 13px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px; color: white; outline: none; font-family: inherit;
+      transition: background var(--transition), border var(--transition);
+    }
+    .search-input::placeholder { color: rgba(255,255,255,0.4); }
+    .search-input:focus { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.3); }
+    .search-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none; cursor: pointer;
+      background: var(--purple); color: white;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition), transform var(--transition);
+      flex-shrink: 0;
+    }
+    .search-btn:hover { background: var(--purple-dark); transform: scale(1.05); }
+    .search-btn:focus-visible { outline: 2px solid #818cf8; outline-offset: 2px; }
+
+    /* hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 1.5px; background: rgba(255,255,255,0.8);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* mobile menu */
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 4px;
+      position: fixed; top: 72px; left: 0; right: 0;
+      background: rgba(20, 20, 26, 0.97); backdrop-filter: blur(12px);
+      padding: 16px 24px 24px; z-index: 99;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.8);
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-search { display: flex; gap: 8px; margin-top: 12px; }
+    .mobile-search input {
+      flex: 1; padding: 10px 16px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1); color: white; font-size: 14px; outline: none; font-family: inherit;
+    }
+    .mobile-search input::placeholder { color: rgba(255,255,255,0.4); }
+    .mobile-search button {
+      padding: 10px 18px; border-radius: 24px; border: none;
+      background: var(--purple); color: white; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+
+    /* ─── BREADCRUMB ─── */
+    .breadcrumb-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumb-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-muted); flex-wrap: wrap;
+    }
+    .breadcrumb-inner a { color: var(--purple); }
+    .breadcrumb-inner a:hover { text-decoration: underline; }
+    .breadcrumb-sep { color: var(--text-faint); }
+
+    /* ─── PRODUCT SECTION ─── */
+    .product-section { max-width: 1280px; margin: 0 auto; padding: 104px 24px 48px; }
+    .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+
+    /* Gallery */
+    .gallery-main {
+      width: 100%; aspect-ratio: 1; background: var(--surface);
+      border-radius: var(--radius-lg); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); position: relative;
+    }
+    .gallery-main img { width: 100%; height: 100%; object-fit: contain; transition: opacity 0.25s ease; }
+    .gallery-main img.loading { opacity: 0.3; }
+
+    .gallery-thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .thumb {
+      width: 68px; height: 68px; border-radius: 10px; overflow: hidden;
+      cursor: pointer; border: 2px solid transparent;
+      transition: border-color var(--transition); background: var(--surface);
+      flex-shrink: 0;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .thumb.active, .thumb:hover { border-color: var(--purple); }
+    .thumb:focus-visible { outline: 2px solid var(--purple-light); outline-offset: 2px; }
+
+    /* Product info */
+    .product-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--purple-bg); color: var(--purple);
+      padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700;
+      margin-bottom: 12px; letter-spacing: 0.02em;
+    }
+    .product-name {
+      font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700;
+      color: var(--text-primary); line-height: 1.2; margin-bottom: 10px;
+    }
+    .product-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .stars { color: #f59e0b; font-size: 15px; letter-spacing: 1px; }
+    .rating-count { font-size: 13px; color: var(--text-muted); }
+
+    .price-row { margin-bottom: 18px; }
+    .product-price { font-size: 2rem; font-weight: 800; color: var(--purple); line-height: 1; }
+    .price-save {
+      display: inline-block; background: var(--green-bg); color: var(--green);
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      margin-left: 10px; vertical-align: middle;
+    }
+    .product-price-original { font-size: 14px; color: var(--text-faint); text-decoration: line-through; margin-top: 4px; }
+
+    .product-desc { color: var(--text-muted); line-height: 1.75; margin-bottom: 24px; font-size: 15px; }
+
+    .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+    .spec-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px;
+    }
+    .spec-label { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-bottom: 3px; }
+    .spec-value { font-size: 14px; color: var(--text-primary); font-weight: 700; }
+
+    .qty-row { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .qty-label { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .qty-ctrl {
+      display: flex; align-items: center;
+      border: 1px solid var(--border-mid); border-radius: var(--radius-sm); overflow: hidden;
+    }
+    .qty-btn {
+      width: 40px; height: 40px; background: none; border: none; font-size: 20px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: var(--purple); font-weight: 700; transition: background var(--transition);
+      line-height: 1;
+    }
+    .qty-btn:hover { background: var(--purple-bg); }
+    .qty-btn:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; }
+    .qty-val {
+      width: 48px; text-align: center; font-weight: 700; font-size: 16px;
+      border: none; outline: none; background: transparent; color: var(--text-primary);
+      pointer-events: none;
+    }
+
+    .action-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .btn-quickbuy {
+      flex: 1; min-width: 140px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, var(--purple), var(--purple-light));
+      color: white; padding: 15px 24px; border-radius: var(--radius-md);
+      font-weight: 700; font-size: 15px; border: none; cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 6px 20px rgba(91,33,182,0.35); font-family: inherit;
+    }
+    .btn-quickbuy:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(91,33,182,0.45); }
+    .btn-quickbuy:active { transform: translateY(0); }
+    .btn-quickbuy:focus-visible { outline: 2px solid var(--purple-light); outline-offset: 2px; }
+    .btn-addcart {
+      flex: 1; min-width: 140px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--surface); color: var(--purple); padding: 15px 24px;
+      border-radius: var(--radius-md); font-weight: 700; font-size: 15px;
+      border: 2px solid var(--purple); cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      font-family: inherit;
+    }
+    .btn-addcart:hover { background: var(--purple-bg); transform: translateY(-2px); }
+    .btn-addcart:active { transform: translateY(0); }
+    .btn-addcart:focus-visible { outline: 2px solid var(--purple-light); outline-offset: 2px; }
+
+    .trust-row {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 12px; color: var(--text-muted); font-weight: 500;
+    }
+    .trust-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--purple-bg); color: var(--purple);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .trust-icon svg { width: 14px; height: 14px; }
+
+    /* ─── RELATED ─── */
+    .related-section { max-width: 1280px; margin: 0 auto; padding: 0 24px 64px; }
+    .section-title {
+      font-family: 'Fraunces', serif; font-size: 1.7rem; font-weight: 700;
+      margin-bottom: 24px; color: var(--text-primary);
+    }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+    .related-card {
+      background: var(--surface); border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); transition: all var(--transition);
+      cursor: pointer; text-decoration: none; display: block;
+    }
+    .related-card:hover { border-color: var(--purple); box-shadow: 0 6px 24px rgba(91,33,182,0.12); transform: translateY(-2px); }
+    .related-card:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+    .related-card img { width: 100%; height: 160px; object-fit: contain; background: var(--bg); }
+    .related-card-body { padding: 12px 14px; }
+    .related-card-name { font-size: 13px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; line-height: 1.3; }
+    .related-card-price { font-size: 15px; font-weight: 800; color: var(--purple); }
+
+    /* ─── TOAST ─── */
+    .toast-msg {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+      background: #1a1a2e; color: white; padding: 12px 20px;
+      border-radius: var(--radius-md); font-weight: 600; font-size: 14px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      transform: translateY(20px); opacity: 0; pointer-events: none;
+      transition: transform 0.35s cubic-bezier(.175,.885,.32,1.275), opacity 0.35s ease;
+      display: flex; align-items: center; gap: 10px; max-width: 300px;
+    }
+    .toast-msg.show { transform: translateY(0); opacity: 1; }
+    .toast-msg svg { flex-shrink: 0; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0f0f1a; color: rgba(255,255,255,0.65);
+      padding: 56px 0 32px;
+    }
+    .footer-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+    .footer-brand { font-size: 20px; font-weight: 800; letter-spacing: 0.1em; color: #818cf8; margin-bottom: 12px; }
+    .footer-desc { font-size: 13px; line-height: 1.7; }
+    .footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+    .footer-social {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15); display: flex;
+      align-items: center; justify-content: center; color: rgba(255,255,255,0.55);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .footer-social:hover { border-color: #818cf8; color: #818cf8; }
+    .footer-col-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.35); margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-link { font-size: 13px; color: rgba(255,255,255,0.6); transition: color var(--transition); }
+    .footer-link:hover { color: #818cf8; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 12px;
+    }
+
+    /* ─── SKELETON LOADER ─── */
+    @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+    .skeleton {
+      background: linear-gradient(90deg, #f0e8ff 25%, #e9d5ff 50%, #f0e8ff 75%);
+      background-size: 200% 100%; animation: shimmer 1.5s infinite;
+      border-radius: 6px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .nav-links, .search-form { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 900px) {
+      .navbar { padding: 0 24px; }
+      .product-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .product-section { padding: 80px 16px 32px; }
+      .product-name { font-size: 1.5rem; }
+      .product-price { font-size: 1.5rem; }
+      .specs-grid { grid-template-columns: 1fr; }
+      .action-btns { flex-direction: column; }
+      .btn-quickbuy, .btn-addcart { width: 100%; }
+      .trust-row { flex-direction: column; gap: 10px; }
+      .gallery-thumbs { justify-content: center; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .toast-msg { left: 16px; right: 16px; bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="logo" aria-label="ApexPulse Tech — Home">
+      <span class="logo-name">ApexPulse</span>
+      <span class="logo-sub">Tech</span>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="About-us.html">About Us</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+      <li><a href="FAQ.html">FAQ</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="cartButton" aria-label="Cart (0 items)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+        </svg>
+        <span class="cart-badge" id="cartCount" aria-hidden="true">0</span>
+      </button>
+
+      <form class="search-form" role="search" onsubmit="handleSearch(event)">
+        <input type="search" class="search-input" placeholder="Search products…" aria-label="Search products" id="searchInput">
+        <button class="search-btn" type="submit" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="About-us.html">About Us</a>
+    <a href="Contact.html">Contact</a>
+    <a href="FAQ.html">FAQ</a>
+    <div class="mobile-search">
+      <input type="search" placeholder="Search products…" aria-label="Search products (mobile)" id="mobileSearchInput">
+      <button onclick="handleMobileSearch()" aria-label="Search">Search</button>
+    </div>
+  </div>
+
+  <!-- ─── BREADCRUMB ─── -->
+ 
+
+  <!-- ─── PRODUCT ─── -->
+  <main class="product-section">
+    <div class="product-grid">
+
+      <!-- Gallery -->
+      <div>
+        <div class="gallery-main" role="img" id="galleryMain" aria-label="Product image">
+          <img id="mainImg" src="" alt="">
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs" role="list" aria-label="Product images"></div>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <div class="product-badge" id="productCategory" aria-label="Category">⚡ Electronics</div>
+        <h1 class="product-name" id="productName"  style="color: var(--color-text);">Loading…</h1>
+
+        <div class="product-rating" aria-label="Rating">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span class="rating-count"  style="color: var(--color-text);">(128 reviews)</span>
+        </div>
+
+        <div class="price-row">
+          <div class="product-price" id="productPrice" aria-live="polite">Rs. 0</div>
+          <div class="product-price-original" id="productPriceOrig" style="display:none" aria-label="Original price" ></div>
+        </div>
+
+        <p class="product-desc" id="productDesc"  style="color: var(--color-text);">Loading product details…</p>
+
+        <div class="specs-grid" id="specsGrid" aria-label="Specifications"></div>
+
+        <div class="qty-row">
+          <span class="qty-label" id="qtyLabel"  style="color: var(--color-text);">Quantity:</span>
+          <div class="qty-ctrl" role="group" aria-labelledby="qtyLabel">
+            <button class="qty-btn" onclick="changeQty(-1)" aria-label="Decrease quantity">−</button>
+            <output class="qty-val" id="qtyInput" aria-live="polite" aria-atomic="true"  style="color: var(--color-text);">1</output>
+            <button class="qty-btn" onclick="changeQty(1)" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div class="action-btns">
+          <button class="btn-quickbuy" onclick="quickBuy()">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4V8h16v10zm-5-8v2.5c0 .83-.67 1.5-1.5 1.5S12 13.33 12 12.5V10h-2v2.5c0 1.93 1.57 3.5 3.5 3.5S17 14.43 17 12.5V10h-2z"/></svg>
+            Quick Buy
+          </button>
+          <button class="btn-addcart" onclick="addToCart()">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9h2V6h3V4h-3V1h-2v3H8v2h3v3zm-4 9c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zm-9.83-3.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0020 4H5.21L4.27 2H1v2h2l3.6 7.59z"/></svg>
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="trust-row" aria-label="Purchase guarantees">
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+            </div>
+            Free Delivery
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M3 12h4m10 0h4M12 3v4m0 10v4"/></svg>
+            </div>
+            Easy Returns
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L3.5 7v5c0 4.8 3.5 9.3 8.5 10.5C17 21.3 20.5 16.8 20.5 12V7L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            Genuine Product
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            Cash on Delivery
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ─── RELATED ─── -->
+  <section class="related-section" aria-labelledby="relatedTitle">
+    <h2 class="section-title" id="relatedTitle">You might also like</h2>
+    <div class="related-grid" id="relatedGrid"></div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">ApexPulse</div>
+          <p class="footer-desc">Karachi's destination for gaming peripherals, monitors, and accessories since 2015.</p>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/" class="footer-social" aria-label="Facebook">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 2h-3a4 4 0 0 0-4 4v3H8v4h3v8h4v-8h3l1-4h-4V6a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/" class="footer-social" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Quick Links</h3>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="products.html" class="footer-link">Products</a>
+            <a href="Contact.html" class="footer-link">Contact Us</a>
+            <a href="FAQ.html" class="footer-link">FAQ</a>
+          </nav>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Contact</h3>
+          <address style="font-style:normal;display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:13px;color:rgba(255,255,255,0.5);">Five Star, Karachi, Pakistan</span>
+            <span style="font-size:13px;color:rgba(255,255,255,0.5);">+92 (021) 2345-6789</span>
+            <a href="mailto:service@ApexPulseTech.com" class="footer-link" style="color:#818cf8;">service@ApexPulseTech.com</a>
+          </address>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ApexPulse Tech. All rights reserved.</p>
+        <div style="display:flex;gap:20px;">
+          <a href="products.html" class="footer-link">View all products</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    /* ─── PRODUCTS DATA ─── */
+    const PRODUCTS = {
+      1:  { name:'GalaxyView 55" 4K Smart TV',     cat:'Smart Monitors',  price:89999,  orig:109999, desc:'Crystal-clear 4K UHD display with HDR10 support. Built-in streaming apps, voice control, and a super-slim bezeless design that transforms your living room.',  images:['product-pic/displays/2.1.jpg','product images/LED tvs/smart 1.2.webp','product images/LED tvs/smart 1.3.webp'], specs:[['Screen','55"'],['Resolution','4K UHD'],['HDR','HDR10'],['Connectivity','WiFi + BT']] },
+      2:  { name:'NovaTech 50" QLED Smart TV',      cat:'LED TV',          price:79999,  orig:95000,  desc:'Quantum Dot color technology delivers breathtaking visuals. Dolby Atmos audio, 4K upscaling, and seamless smart streaming built in.',                               images:['product images/LED tvs/smart 2.1.webp','product-pic/displays/2.2.jpg','product-pic/displays/2.3.jpg'], specs:[['Screen','50"'],['Tech','QLED'],['Audio','Dolby Atmos'],['OS','Smart TV']] },
+      3:  { name:'Orion 65" UHD AI Smart TV',       cat:'LED TV',          price:119999, orig:145000, desc:'65-inch screen with AI-powered picture enhancement. Multiple HDMI and USB ports, 4K native resolution, and an immersive cinema experience at home.',               images:['product images/LED tvs/smart 3.1.webp','product images/LED tvs/smart 3.2.webp','product images/LED tvs/smart 3.3.webp'], specs:[['Screen','65"'],['Resolution','4K'],['AI Picture','Yes'],['Ports','4×HDMI']] },
+      4:  { name:'Horizon 43" Full HD LED TV',      cat:'LED TV',          price:35999,  orig:44000,  desc:'Full HD 1080p display with sharp contrast and vivid colors. HDMI and USB-ready with straightforward controls — great for bedrooms and small spaces.',               images:['product images/LED tvs/standard 1.1.webp','product images/LED tvs/standard 1.2.webp','product images/LED tvs/standard 1.3.webp'], specs:[['Screen','43"'],['Resolution','Full HD'],['HDMI','2×'],['USB','2×']] },
+      5:  { name:'ClearView 50" HD TV',             cat:'LED TV',          price:45999,  orig:55000,  desc:'HD display with solid contrast and multiple input options. A reliable everyday TV perfect for the living room or guest room.',                                        images:['product images/LED tvs/standard 2.1.webp','product images/LED tvs/standard 2.2.webp','product images/LED tvs/standard 2.3.webp'], specs:[['Screen','50"'],['Resolution','HD'],['Inputs','HDMI + USB'],['Design','Slim']] },
+      6:  { name:'Titan 32" Compact LED TV',        cat:'LED TV',          price:24999,  orig:30000,  desc:'Compact 32-inch HD set that is energy-efficient and lightweight. Simple, intuitive controls make it ideal for kitchens, bedrooms, or offices.',                    images:['product images/LED tvs/standard 3.1.webp','product images/LED tvs/standard 3.2.webp','product images/LED tvs/standard 3.3.webp'], specs:[['Screen','32"'],['Resolution','HD'],['Energy','A+ Rated'],['Weight','Light']] },
+      7:  { name:'AquaHeat 15L Electric Geyser',    cat:'Geyser',          price:12500,  orig:16000,  desc:'Fast-heating 15L storage geyser with corrosion-resistant inner tank. Energy-efficient design keeps your electricity bills low without compromising on hot water.',   images:['product images/geysers/geyser 2.webp','product images/geysers/geyser 2.webp'], specs:[['Capacity','15 Litres'],['Heating','Fast'],['Tank','Anti-Rust'],['Safety','Yes']] },
+      8:  { name:'HeatPro 25L Geyser',              cat:'Geyser',          price:16500,  orig:20000,  desc:'Large 25L thermostatic geyser with a durable steel body. Adjustable temperature, automatic cut-off, and corrosion-resistant tank for years of reliable use.',       images:['product images/geysers/geyser 3.webp','product images/geysers/geyser 3.webp'], specs:[['Capacity','25 Litres'],['Control','Thermostat'],['Body','Steel'],['Cut-off','Auto']] },
+      9:  { name:'EcoFlow Instant Heater',          cat:'Geyser',          price:9999,   orig:13000,  desc:'On-demand instant hot water without storing — saves energy and space. Compact wall-mount design with easy installation, ideal for small apartments.',                images:['product images/geysers/geyser 4.1.webp','product images/geysers/geyser 4.1.webp'], specs:[['Type','Instant'],['Capacity','On-Demand'],['Mount','Wall'],['Savings','High']] },
+      10: { name:'PowerHeat 20L Geyser',            cat:'Geyser',          price:14000,  orig:17500,  desc:'Reliable 20L storage with adjustable thermostat, rust-proof inner tank, and safety pressure relief valves. Built to handle Pakistani water conditions.',            images:['product images/geysers/geyser 5.1.webp','product images/geysers/geyser 5.1.webp'], specs:[['Capacity','20 Litres'],['Thermostat','Adjustable'],['Safety Valve','Yes'],['Tank','Rust-Proof']] },
+      11: { name:'ThermoMax 10L Mini Geyser',       cat:'Geyser',          price:8500,   orig:11000,  desc:'Compact 10L geyser with rapid heating — perfect for a single bathroom or small flat. Energy-saving operation keeps running costs minimal.',                          images:['product images/geysers/geyser 6.1.webp','product images/geysers/geyser 6.1.webp'], specs:[['Capacity','10 Litres'],['Heating','Rapid'],['Size','Mini'],['Energy','Low']] },
+      12: { name:'Horizon 25L Horizontal Geyser',   cat:'Geyser',          price:15500,  orig:19000,  desc:'Space-saving horizontal mounting ideal for low-ceiling spaces. 25L capacity with full thermostat control and durable enamel-lined tank.',                            images:['product images/geysers/geyser  7.webp','product images/geysers/geyser  7.webp'], specs:[['Capacity','25 Litres'],['Mount','Horizontal'],['Tank','Enamel'],['Control','Thermostat']] },
+      13: { name:'AeroBreeze 1200 Ceiling Fan',     cat:'Ceiling Fan',     price:7500,   orig:10000,  desc:'56-inch 3-blade ceiling fan with a powerful 1200 RPM motor. Whisper-quiet operation, energy-saving design, and a classic finish that suits any décor.',             images:['product images/fans/ceiling fan 1.2.png','product images/fans/ceiling fan 1.2.png'], specs:[['Blade','56"'],['Speed','1200 RPM'],['Blades','3'],['Noise','Low']] },
+      14: { name:'WindMaster 56 Ceiling Fan',       cat:'Ceiling Fan',     price:8500,   orig:11000,  desc:'High-performance 56-inch fan with strong airflow and a sleek contemporary look. Remote-compatible and suitable for both homes and offices.',                         images:['product images/fans/ceiling fan 2.2.png','product images/fans/ceiling fan 2.2.png'], specs:[['Blade','56"'],['Remote','Compatible'],['Finish','Modern'],['Airflow','High']] },
+      15: { name:'UltraBreeze 56" 5-Blade Fan',     cat:'Ceiling Fan',     price:11000,  orig:14000,  desc:'Premium 5-blade design delivers maximum airflow with minimal noise. Elegant brushed finish, multiple speed settings, and a built-in energy saver mode.',             images:['product images/fans/ceiling fan 3.2.webp','product images/fans/ceiling fan 3.2.webp'], specs:[['Blade','56" × 5'],['Motor','Premium'],['Finish','Brushed'],['Speeds','3']] },
+      16: { name:'CoolFlow 48" Ceiling Fan',        cat:'Ceiling Fan',     price:6500,   orig:8500,   desc:'Compact 48-inch fan ideal for smaller rooms. Efficient motor keeps airflow consistent all day. Easy installation and classic white finish.',                          images:['product images/fans/ceiling fan 5.1.webp','product images/fans/ceiling fan 5.1.webp'], specs:[['Blade','48"'],['Blades','3'],['Finish','White'],['Install','Easy']] },
+      17: { name:'BreezeMax 54" Ceiling Fan',       cat:'Ceiling Fan',     price:9500,   orig:12500,  desc:'54-inch fan with a powerful yet quiet motor. Suitable for medium to large rooms. Comes with a wall controller and decorative blade finish.',                        images:['product images/fans/ceiling fan 6.2.png','product images/fans/ceiling fan 6.2.png'], specs:[['Blade','54"'],['Controller','Wall'],['Rooms','Medium–Large'],['Motor','Quiet']] },
+      18: { name:'ArcticLine Double Door Fridge',   cat:'Refrigerator',    price:69999,  orig:85000,  desc:'Spacious double-door fridge with frost-free cooling, separate crisper drawers, and LED interior lighting. Perfect for a family of 4–6.',                           images:['product images/fridges/double door/double door 1.1.webp','product images/fridges/double door/double door 1.2.webp','product images/fridges/double door/double door 1.3.webp'], specs:[['Type','Double Door'],['Cooling','Frost-Free'],['Light','LED'],['Capacity','300L']] },
+      19: { name:'FrostTech 4-Door Refrigerator',   cat:'Refrigerator',    price:89999,  orig:110000, desc:'Premium 4-door design with dedicated zones for fresh food, frozen goods, and beverages. Inverter compressor for ultra-low electricity consumption.',                images:['product images/fridges/double door/double door 2.1.webp','product images/fridges/double door/double door 2.2.webp','product images/fridges/double door/double door 2.3.webp'], specs:[['Type','4-Door'],['Compressor','Inverter'],['Zones','3'],['Capacity','400L+']] },
+      20: { name:'CoolMax French Door Fridge',      cat:'Refrigerator',    price:105000, orig:130000, desc:'Wide French-door design with bottom freezer drawer. Full-width refrigerator section, digital temperature control, and a water dispenser ready setup.',               images:['product images/fridges/double door/double door 3.1.webp','product images/fridges/double door/double door 3.2.webp','product images/fridges/double door/double door 3.3.webp'], specs:[['Type','French Door'],['Freezer','Bottom Drawer'],['Control','Digital'],['Width','Wide']] },
+      21: { name:'FrostKing 200L Deep Freezer',     cat:'Deep Freezer',    price:39999,  orig:50000,  desc:'200-litre chest deep freezer ideal for bulk storage. Thick insulation locks in cold for power cut resilience. Perfect for meat, dairy, and frozen goods.',           images:['product images/fridges/deep freezer/deep freezer 1.1.webp','product images/fridges/deep freezer/deep freezer 1.2.webp'], specs:[['Capacity','200 Litres'],['Type','Chest'],['Insulation','Thick'],['Lid','Top-Open']] },
+      22: { name:'ArcticCool 150L Chest Freezer',   cat:'Deep Freezer',    price:29999,  orig:38000,  desc:'Compact 150L chest freezer for homes and small shops. Energy-efficient compressor, adjustable thermostat, and a durable rust-resistant exterior.',                  images:['product images/fridges/deep freezer/deep freezer 2.1.webp','product images/fridges/deep freezer/deep freezer 2.2.webp','product images/fridges/deep freezer/deep freezer 2.3.webp'], specs:[['Capacity','150 Litres'],['Exterior','Rust-Resistant'],['Thermostat','Adjustable'],['Energy','Efficient']] },
+      23: { name:'IceMaster 300L Upright Freezer',  cat:'Deep Freezer',    price:55000,  orig:68000,  desc:'Tall upright 300L freezer with multiple shelves for organized storage. Frost-free system, door alarm, and glass shelves make retrieving items effortless.',         images:['product images/fridges/deep freezer/deep freezer 3.1.webp','product images/fridges/deep freezer/deep freezer 3.2.webp','product images/fridges/deep freezer/deep freezer 3.3.webp'], specs:[['Capacity','300 Litres'],['Type','Upright'],['Frost-Free','Yes'],['Alarm','Door']] },
+      24: { name:'FrostLine 250L Single Door Fridge',cat:'Refrigerator',   price:34999,  orig:43000,  desc:'Single-door 250L fridge with a large freezer compartment. Direct-cool technology, adjustable glass shelves, and a vegetable crisper for fresh produce.',            images:['product images/fridges/single door/fridge 1.1.webp','product images/fridges/single door/fridge 1.2.webp','product images/fridges/single door/fridge 1.3.webp'], specs:[['Type','Single Door'],['Capacity','250L'],['Cooling','Direct Cool'],['Shelves','Glass']] },
+      25: { name:'CoolMate 200L Refrigerator',      cat:'Refrigerator',    price:27999,  orig:35000,  desc:'Affordable 200L single-door fridge with reliable cooling and a toughened glass shelf. Great starter fridge for small families or apartments.',                       images:['product images/fridges/single door/fridge 2.1.webp','product images/fridges/single door/fridge 2.2.webp','product images/fridges/single door/fridge 2.3.webp'], specs:[['Capacity','200L'],['Shelves','Toughened Glass'],['Ideal For','Small Family'],['Lock','Door']] },
+      26: { name:'ArcticStar 300L Single Door',     cat:'Refrigerator',    price:42999,  orig:54000,  desc:'Large 300L single door fridge with an integrated freezer, egg tray, multiple door shelves, and efficient direct-cool technology.',                                  images:['product images/fridges/single door/fridge 3.1.webp','product images/fridges/single door/fridge 3.2.webp','product images/fridges/single door/fridge 3.3.webp'], specs:[['Capacity','300L'],['Freezer','Built-in'],['Egg Tray','Yes'],['Tech','Direct Cool']] },
+      27: { name:'ChillPro 1.5 Ton Split AC',       cat:'Air Conditioner', price:79999,  orig:97000,  desc:'1.5-ton inverter split AC with ultra-fast cooling, auto-cleaning filter, sleep mode, and WiFi control. Energy-star rated for maximum savings on your electricity bill.',images:['product images/ac/wall ac/ac 2.1.webp','product images/ac/wall ac/ac 2.2.webp','product images/ac/wall ac/ac 2.3.webp'], specs:[['Capacity','1.5 Ton'],['Type','Inverter'],['WiFi','Yes'],['Energy','5-Star']] },
+      28: { name:'ArcticBreeze 2 Ton Split AC',     cat:'Air Conditioner', price:99999,  orig:120000, desc:'Powerful 2-ton AC with turbo cooling, dehumidification mode, child lock, and a 4-way auto-swing. Handles even the hottest Karachi summers with ease.',             images:['product images/ac/wall ac/ac 3.1.webp','product images/ac/wall ac/ac 3.2.webp','product images/ac/wall ac/ac 3.3.webp'], specs:[['Capacity','2 Ton'],['Swing','4-Way'],['Mode','Dehumidify'],['Child Lock','Yes']] },
+      29: { name:'FrostLine 1.5 Ton Inverter AC',   cat:'Air Conditioner', price:85000,  orig:105000, desc:'Inverter-driven 1.5-ton AC that adjusts its compressor speed for consistent temperature and up to 65% energy savings. Self-diagnosis and auto-restart after outage.', images:['product images/ac/wall ac/ac 4.1.webp','product images/ac/wall ac/ac 4.2.webp','product images/ac/wall ac/ac 4.3.webp'], specs:[['Capacity','1.5 Ton'],['Tech','Inverter'],['Saving','65%'],['Auto Restart','Yes']] },
+      30: { name:'CoolAir 1 Ton Split AC',          cat:'Air Conditioner', price:59999,  orig:74000,  desc:'Compact 1-ton split AC for small rooms and offices. Fast cooling, quiet indoor unit, and a simple remote control. Great entry-level option for new homeowners.',    images:['product images/ac/wall ac/ac 4.3.webp','product images/ac/wall ac/ac 4.2.webp'], specs:[['Capacity','1 Ton'],['Noise','Low'],['Remote','Yes'],['Rooms','Small–Medium']] },
+      31: { name:'ArcticFlow 2T Floor Standing AC', cat:'Floor AC',        price:129999, orig:160000, desc:'2-ton floor-standing AC with wide-angle air throw and powerful blower. Ideal for large halls and shops. 4-way louver control and auto self-clean function.',         images:['product images/ac/floor stand ac/floor standing ac 1.1.webp','product images/ac/floor stand ac/floor standing ac 1.2.webp','product images/ac/floor stand ac/floor standing ac 1.3.webp'], specs:[['Capacity','2 Ton'],['Type','Floor Standing'],['Louver','4-Way'],['Self-Clean','Yes']] },
+      32: { name:'ChillMaster 3 Ton Floor AC',      cat:'Floor AC',        price:169999, orig:210000, desc:'Heavy-duty 3-ton floor AC engineered for large commercial spaces. Triple-stage filtration, turbo mode, and a wide 180° airflow throw.',                             images:['product images/ac/floor stand ac/floor standing ac 2.1.webp','product images/ac/floor stand ac/floor standing ac 2.2.webp','product images/ac/floor stand ac/floor standing ac 2.3.webp'], specs:[['Capacity','3 Ton'],['Filter','Triple-Stage'],['Airflow','180°'],['Turbo','Yes']] },
+      33: { name:'CoolBreeze 2.5 Ton Floor AC',     cat:'Floor AC',        price:149999, orig:185000, desc:'2.5-ton floor-standing AC with inverter technology for large rooms. Ultra-quiet operation, self-diagnosis, and a touch panel with remote control.',                  images:['product images/ac/floor stand ac/floor standing ac 3.1.webp','product images/ac/floor stand ac/floor standing ac 3.2.webp','product images/ac/floor stand ac/floor standing ac 3.3.webp'], specs:[['Capacity','2.5 Ton'],['Tech','Inverter'],['Control','Touch + Remote'],['Noise','Ultra-Quiet']] },
+      34: { name:'WashPro Front Load 7kg',          cat:'Washing Machine', price:59999,  orig:74000,  desc:'7kg front-load automatic washer with 15 wash programs, steam hygiene cycle, and a large porthole door. 1400 RPM spin extracts more water for faster drying.',       images:['product images/washing machines/front load automatic/front load automatic 1.1.webp','product images/washing machines/front load automatic/front load automatic 1.2.webp','product images/washing machines/front load automatic/front load automatic 1.3.webp'], specs:[['Load','7 kg'],['Type','Front Load'],['Programs','15'],['Spin','1400 RPM']] },
+      35: { name:'AquaClean 8kg Front Load',        cat:'Washing Machine', price:69999,  orig:85000,  desc:'8kg front-loader with inverter motor for super-quiet operation. Built-in heater sanitizes laundry, and a delay start lets you set it on your schedule.',             images:['product images/washing machines/front load automatic/front load automatic 2.1.webp','product images/washing machines/front load automatic/front load automatic 2.2.webp'], specs:[['Load','8 kg'],['Motor','Inverter'],['Heater','Built-in'],['Delay Start','Yes']] },
+      36: { name:'EcoWash 6kg Front Load',          cat:'Washing Machine', price:49999,  orig:62000,  desc:'Energy-efficient 6kg front-loader with quick-wash mode. Child lock, tub-clean cycle, and a transparent door for easy monitoring during the wash.',                  images:['product images/washing machines/front load automatic/front load automatic 3.2.webp','product images/washing machines/front load automatic/front load automatic 3.2.webp'], specs:[['Load','6 kg'],['Quick Wash','Yes'],['Child Lock','Yes'],['Energy','A++']] },
+      37: { name:'TurboWash 9kg Front Load',        cat:'Washing Machine', price:79999,  orig:98000,  desc:'High-capacity 9kg front-loader with TurboWash technology that cleans a full load in 39 minutes. Direct-drive motor, allergy care cycle, and WiFi-enabled.',         images:['product images/washing machines/front load automatic/front load automatic 4.1.webp','product images/washing machines/front load automatic/front load automatic 4.2.webp','product images/washing machines/front load automatic/front load automatic 4.3.webp'], specs:[['Load','9 kg'],['Wash Time','39 min'],['WiFi','Yes'],['Allergy Care','Yes']] },
+      38: { name:'SmartClean 10kg Front Load',      cat:'Washing Machine', price:89999,  orig:110000, desc:'Super-capacity 10kg front-loader with AI wash detection and automatic detergent dosing. Steam refresh, wrinkle care, and a 1600 RPM spin speed.',                   images:['product images/washing machines/front load automatic/front load automatic 5.1.webp','product images/washing machines/front load automatic/front load automatic 5.2.webp','product images/washing machines/front load automatic/front load automatic 5.3.webp'], specs:[['Load','10 kg'],['AI','Yes'],['Spin','1600 RPM'],['Steam','Yes']] },
+      39: { name:'AquaSpin 7kg Top-Load',           cat:'Washing Machine', price:42999,  orig:55000,  desc:'7kg top-loading automatic washer with a pulsator wash system for gentle yet effective cleaning. 8 wash programs and a lint filter for pristine results.',            images:['product images/washing machines/Top load automatic/top load automatic 1.1.webp','product images/washing machines/Top load automatic/top load automatic 1.2.webp','product images/washing machines/Top load automatic/top load automatic 1.3.webp'], specs:[['Load','7 kg'],['Type','Top Load'],['Programs','8'],['Filter','Lint']] },
+      40: { name:'WashMate 8kg Top-Load',           cat:'Washing Machine', price:49999,  orig:62000,  desc:'8kg top-loader with a powerful waterfall wash system for even detergent distribution. Auto balance, child lock, and a stainless steel drum.',                       images:['product images/washing machines/Top load automatic/top load automatic 2.1.webp','product images/washing machines/Top load automatic/top load automatic 2.2.webp','product images/washing machines/Top load automatic/top load automatic 2.3.webp'], specs:[['Load','8 kg'],['Drum','Stainless Steel'],['Child Lock','Yes'],['Auto Balance','Yes']] },
+      41: { name:'TurboClean 10kg Top-Load',        cat:'Washing Machine', price:59999,  orig:74000,  desc:'Large 10kg top-loader with turbo wash and a powerful 750W motor. Soak function, speed wash, and soft-close lid make laundry day easier.',                          images:['product images/washing machines/Top load automatic/top load automatic 4.1.webp','product images/washing machines/Top load automatic/top load automatic 4.2.webp','product images/washing machines/Top load automatic/top load automatic 4.3.webp'], specs:[['Load','10 kg'],['Motor','750W'],['Soak','Yes'],['Lid','Soft-Close']] },
+      42: { name:'SmartWash 12kg Top-Load',         cat:'Washing Machine', price:69999,  orig:86000,  desc:'Premium 12kg top-loader with a built-in heater and 12 wash cycles. Magic filter removes lint and fluff, and the large drum handles bedsheets and curtains easily.', images:['product images/washing machines/Top load automatic/top load automatic 5.1.webp','product images/washing machines/Top load automatic/top load automatic 5.2.webp','product images/washing machines/Top load automatic/top load automatic 5.3.webp'], specs:[['Load','12 kg'],['Heater','Built-in'],['Cycles','12'],['Filter','Magic']] },
+      43: { name:'TwinWash Semi-Auto 8kg',          cat:'Washing Machine', price:22999,  orig:30000,  desc:'Twin-tub semi-automatic washer — wash in one tub while spinning in the other simultaneously. 8kg wash capacity with strong agitator and quick rinse cycle.',        images:['product images/washing machines/semi automatic/semi auto washing machine 1.1.webp','product images/washing machines/semi automatic/semi auto washing machine  1.2.webp','product images/washing machines/semi automatic/semi auto washing machine 1.3.webp'], specs:[['Load','8 kg'],['Type','Twin Tub'],['Rinse','Quick'],['Agitator','Strong']] },
+      44: { name:'PowerClean Semi-Auto 10kg',       cat:'Washing Machine', price:26999,  orig:34000,  desc:'Heavy-duty 10kg semi-auto twin-tub designed for large families. Robust pulsator motor, stainless steel spinner, and transparent lid for easy monitoring.',           images:['product images/washing machines/semi automatic/semi auto washing machine 2.1.webp','product images/washing machines/semi automatic/semi auto washing machine 2.2.webp','product images/washing machines/semi automatic/semi auto washing machine  2.3.webp'], specs:[['Load','10 kg'],['Spinner','Stainless Steel'],['Lid','Transparent'],['Motor','Robust']] },
+      45: { name:'EcoTwin 6.5kg Semi-Auto',         cat:'Washing Machine', price:18999,  orig:25000,  desc:'Budget-friendly 6.5kg twin-tub semi-auto with a gentle wash cycle for delicate fabrics. Compact footprint, water-saving design, and easy water inlet.',             images:['product images/washing machines/semi automatic/semi auto washing machine 3.2.webp','product images/washing machines/semi automatic/semi auto washing machine 3.3.webp'], specs:[['Load','6.5 kg'],['Type','Twin Tub'],['Delicate Mode','Yes'],['Water Save','Yes']] },
+      46: { name:'TurboSpin Single Tub Washer',     cat:'Washing Machine', price:14999,  orig:20000,  desc:'Single-tub semi-auto with powerful agitator and separate spin controls. Lightweight and portable — plug in anywhere and start washing immediately.',                images:['product images/washing machines/semi automatic/semi auto washing machine single 1.1.webp','product images/washing machines/semi automatic/semi auto washing machine single  1.2.webp','product images/washing machines/semi automatic/semi auto washing machine single 1.3.webp'], specs:[['Type','Single Tub'],['Control','Manual'],['Portable','Yes'],['Spin','Separate']] },
+      47: { name:'WashEasy Single Tub 5kg',         cat:'Washing Machine', price:12999,  orig:17000,  desc:'Entry-level 5kg single-tub washer that is perfect for small households. Very easy to operate, quick wash cycles, and a compact body that fits anywhere.',            images:['product images/washing machines/semi automatic/semi auto washing machine single 2.1.webp','product images/washing machines/semi automatic/semi auto washing machine single 2.2.webp','product images/washing machines/semi automatic/semi auto washing machine single 2.3.webp'], specs:[['Load','5 kg'],['Type','Single Tub'],['Cycles','Quick'],['Size','Compact']] }
+    };
+
+    /* ─── FALLBACK IMAGE ─── */
+    const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" rx="20" fill="#f5f0ff"/><rect x="80" y="110" width="240" height="180" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="6"/><path d="M120 250l60-60 38 38 50-70 38 58" fill="none" stroke="#5b21b6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="155" cy="162" r="24" fill="#ddd6fe"/></svg>'
+    );
+
+    function loadImg(el, src) {
+      if (!el) return;
+      el.onerror = function() {
+        if (!this._fb) { this._fb = true; this.src = FALLBACK; }
+      };
+      el.src = src || FALLBACK;
+    }
+
+    /* ─── CART ─── */
+    function getCart() { try { return JSON.parse(localStorage.getItem('harvelCart') || '[]'); } catch(e) { return []; } }
+    function saveCart(c) { localStorage.setItem('harvelCart', JSON.stringify(c)); updateCartCount(); }
+
+    function updateCartCount() {
+      const total = getCart().reduce((s, i) => s + (i.qty || 0), 0);
+      const badge = document.getElementById('cartCount');
+      const btn = document.getElementById('cartButton');
+      if (badge) {
+        badge.textContent = total;
+        badge.classList.toggle('visible', total > 0);
+      }
+      if (btn) btn.setAttribute('aria-label', `Cart (${total} item${total !== 1 ? 's' : ''})`);
+    }
+
+    /* ─── PRODUCT PAGE ─── */
+    const urlId = parseInt(new URLSearchParams(location.search).get('id') || '1', 10);
+    const product = PRODUCTS[urlId] || PRODUCTS[1];
+    let qty = 1;
+
+    function renderProduct() {
+      document.title = product.name + ' – ApexPulse Tech';
+      const bc = document.getElementById('breadcrumbName');
+      if (bc) bc.textContent = product.name;
+
+      document.getElementById('productCategory').textContent = '⚡ ' + product.cat;
+      document.getElementById('productName').textContent = product.name;
+      document.getElementById('productDesc').textContent = product.desc;
+
+      const savings = Math.round((1 - product.price / product.orig) * 100);
+      document.getElementById('productPrice').innerHTML =
+        'Rs. ' + product.price.toLocaleString() +
+        '<span class="price-save">−' + savings + '%</span>';
+
+      const origEl = document.getElementById('productPriceOrig');
+      origEl.textContent = 'Was Rs. ' + product.orig.toLocaleString();
+      origEl.style.display = 'block';
+      origEl.setAttribute('aria-label', 'Original price: Rs. ' + product.orig.toLocaleString());
+
+      const mainImg = document.getElementById('mainImg');
+      loadImg(mainImg, product.images[0]);
+      mainImg.alt = product.name;
+
+      const thumbsEl = document.getElementById('galleryThumbs');
+      thumbsEl.innerHTML = '';
+      product.images.forEach((src, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'thumb' + (i === 0 ? ' active' : '');
+        btn.setAttribute('role', 'listitem');
+        btn.setAttribute('aria-label', 'View image ' + (i + 1));
+        btn.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        btn.tabIndex = 0;
+
+        const img = document.createElement('img');
+        img.alt = '';
+        loadImg(img, src);
+        btn.appendChild(img);
+
+        btn.addEventListener('click', () => {
+          mainImg.style.opacity = '0.3';
+          loadImg(mainImg, src);
+          mainImg.alt = product.name;
+          setTimeout(() => { mainImg.style.opacity = '1'; }, 150);
+          document.querySelectorAll('.thumb').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+        });
+
+        thumbsEl.appendChild(btn);
+      });
+
+      const sg = document.getElementById('specsGrid');
+      sg.innerHTML = '';
+      product.specs.forEach(([label, val]) => {
+        sg.innerHTML += `<div class="spec-item"><div class="spec-label">${label}</div><div class="spec-value">${val}</div></div>`;
+      });
+    }
+
+    function renderRelated() {
+      const same = Object.entries(PRODUCTS)
+        .filter(([id, p]) => p.cat === product.cat && parseInt(id) !== urlId)
+        .slice(0, 4);
+
+      const grid = document.getElementById('relatedGrid');
+      if (!same.length) { grid.closest('.related-section').style.display = 'none'; return; }
+
+      grid.innerHTML = '';
+      same.forEach(([id, p]) => {
+        const a = document.createElement('a');
+        a.href = `product1.html?id=${id}`;
+        a.className = 'related-card';
+        a.setAttribute('aria-label', p.name + ' — Rs. ' + p.price.toLocaleString());
+
+        const img = document.createElement('img');
+        img.alt = p.name;
+        loadImg(img, p.images[0]);
+
+        a.innerHTML = '';
+        a.appendChild(img);
+        a.insertAdjacentHTML('beforeend', `
+          <div class="related-card-body">
+            <div class="related-card-name">${p.name}</div>
+            <div class="related-card-price">Rs. ${p.price.toLocaleString()}</div>
+          </div>`);
+        grid.appendChild(a);
+      });
+    }
+
+    /* ─── QUANTITY ─── */
+    function changeQty(delta) {
+      qty = Math.min(99, Math.max(1, qty + delta));
+      document.getElementById('qtyInput').textContent = qty;
+    }
+
+    /* ─── ADD TO CART / QUICK BUY ─── */
+    function addToCart() {
+      let cart = getCart();
+      const existing = cart.find(i => i.id === urlId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: urlId, name: product.name, price: product.price, image: product.images[0], qty });
+      }
+      saveCart(cart);
+      showToast('Added to cart!');
+    }
+
+    function quickBuy() {
+      const item = { id: urlId, name: product.name, price: product.price, image: product.images[0], qty };
+      try { sessionStorage.setItem('quickBuyItem', JSON.stringify(item)); } catch(e) {}
+      window.location = 'checkout.html?mode=quickbuy';
+    }
+
+    /* ─── TOAST ─── */
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      const t = document.getElementById('toastMsg');
+      const txt = document.getElementById('toastText');
+      if (txt) txt.textContent = msg;
+      t.classList.add('show');
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    /* ─── SEARCH ─── */
+    function handleSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('searchInput').value.trim();
+      if (q) window.location = 'products.html?search=' + encodeURIComponent(q);
+    }
+    function handleMobileSearch() {
+      const q = document.getElementById('mobileSearchInput').value.trim();
+      if (q) window.location = 'products.html?search=' + encodeURIComponent(q);
+    }
+
+    /* ─── NAVBAR SCROLL ─── */
+    const navbar = document.getElementById('navbar');
+    function onScroll() {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* ─── HAMBURGER ─── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    /* ─── INIT ─── */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCartCount();
+      /*
+        Product details are rendered by ecommerce.js.
+        The old local renderer used a separate product list and caused
+        product1.html to show the wrong item for ids from products.html.
+      */
+    });
+  </script>
+  <script src="ecommerce.js"></script>
+  <!-- auth.js handles login/auth state; uncomment when file is available -->
+  <!-- <script src="auth.js"></script> -->
+</body>
+</html>
