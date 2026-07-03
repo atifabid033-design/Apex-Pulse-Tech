@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - ApexPulse Tech</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="apex-theme.css">
+  <style>
+    /* body{background:#f7f7fb;color:#111827;font-family:Arial,sans-serif} */
+    .checkout-wrap{max-width:1120px;margin:0 auto;padding:120px 24px 56px}
+    .checkout-title{font-size:2rem;font-weight:800;margin-bottom:24px;color:#111827}
+    .checkout-grid{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+    .panel{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:22px}
+    .field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+    .field label{font-weight:700;font-size:.9rem}
+    .field input,.field textarea,.field select{border:1px solid #d1d5db;border-radius:8px;padding:12px;font:inherit}
+    .summary-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eef0f4}
+    .summary-item img{width:64px;height:64px;object-fit:contain;background:#f3f4f6;border-radius:8px}
+    .summary-row{display:flex;justify-content:space-between;margin:12px 0}
+    .summary-total{font-size:1.2rem;font-weight:800;border-top:2px solid #e5e7eb;padding-top:14px}
+    .place-order{width:100%;justify-content:center;margin-top:16px}
+    @media(max-width:850px){.checkout-grid{grid-template-columns:1fr}.checkout-wrap{padding-top:96px}}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo"><span class="logo-taj">ApexPulse</span><span class="logo-mahal">Tech</span></a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="Contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions"><button class="icon-btn" id="cartButton" type="button" aria-label="Cart"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="cart-count" id="cartCount">0</span></button></div>
+  </nav>
+
+  <main class="checkout-wrap">
+    <h1 class="checkout-title"  style="color: var(--color-text);">Checkout</h1>
+    <div class="checkout-grid">
+      <form class="panel" id="checkoutForm">
+        <div class="field"><label for="name">Full name</label><input id="name" required placeholder="Your name"></div>
+        <div class="field"><label for="phone">Phone number</label><input id="phone" required placeholder="+92 300 0000000"></div>
+        <div class="field"><label for="address">Delivery address</label><textarea id="address" rows="4" required placeholder="House, street, area, city"></textarea></div>
+        <div class="field"><label for="payment">Payment method</label><select id="payment"><option>Cash on delivery</option><option>Card on delivery</option><option>Bank transfer</option></select></div>
+        <button class="btn btn-p place-order" type="submit">Place Order</button>
+      </form>
+      <aside class="panel">
+        <h2 style="font-size:1.2rem;margin-bottom:12px;color:#111827">Order Summary</h2>
+        <div id="checkoutItems"></div>
+        <div id="checkoutTotals"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="ecommerce.js"></script>
+  <script>
+    const DELIVERY = 250;
+    function checkoutCart() {
+      const mode = new URLSearchParams(location.search).get('mode');
+      if (mode === 'quickbuy') {
+        try { return [JSON.parse(sessionStorage.getItem('quickBuyItem'))].filter(Boolean); } catch (e) { return []; }
+      }
+      return window.ApexStore.getCart();
+    }
+    function renderCheckout() {
+      const cart = checkoutCart();
+      if (!cart.length) { location.href = 'products.html'; return; }
+      document.getElementById('checkoutItems').innerHTML = cart.map(item => `
+        <div class="summary-item">
+          <img src="${item.image || ''}" alt="${item.name}">
+          <div><strong>${item.name}</strong><div>Qty ${item.qty}</div><div>Rs. ${(item.price * item.qty).toLocaleString()}</div></div>
+        </div>
+      `).join('');
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const total = subtotal + DELIVERY;
+      document.getElementById('checkoutTotals').innerHTML = `
+        <div class="summary-row"><span>Subtotal</span><span>Rs. ${subtotal.toLocaleString()}</span></div>
+        <div class="summary-row"><span>Delivery</span><span>Rs. ${DELIVERY.toLocaleString()}</span></div>
+        <div class="summary-row summary-total"><span>Total</span><span>Rs. ${total.toLocaleString()}</span></div>
+      `;
+    }
+    document.getElementById('checkoutForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const cart = checkoutCart();
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      sessionStorage.setItem('lastOrder', JSON.stringify({ cart, total: subtotal + DELIVERY, name: document.getElementById('name').value }));
+      if (new URLSearchParams(location.search).get('mode') !== 'quickbuy') window.ApexStore.saveCart([]);
+      sessionStorage.removeItem('quickBuyItem');
+      location.href = 'order-complete.html';
+    });
+    renderCheckout();
+     // Navbar scroll effect for Products Page
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    if (hamburger && navLinks) {
+      hamburger.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('active');
+        hamburger.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
+  </script>
+</body>
+</html>

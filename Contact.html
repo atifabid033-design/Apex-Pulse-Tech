@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact-Us</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* body { font-family: 'DM Sans', sans-serif; background: #fafafa; color: #1a1a2e; overflow-x: hidden; } */
+    body {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero-section {
+      position: relative;
+      min-height: 320px;
+      background: linear-gradient(135deg, #0c0845 0%, #1b2269 40%, #1d2395 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .1);
+      border: 1px solid rgba(255, 255, 255, .2);
+      backdrop-filter: blur(8px);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e9d5ff;
+      letter-spacing: .05em;
+      margin-bottom: 24px;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 70px 24px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero-copy {
+      font-size: 1rem;
+      color: #c4b5fd;
+      line-height: 1.75;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #3a55ed;
+      margin-bottom: 10px;
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, #2d21b6, #3a40ed);
+      border-radius: 3px;
+      margin: 14px 0 20px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 50px;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+      border: 1px solid #f0eeff;
+      transition: box-shadow .2s;
+    }
+
+    .info-card:hover {
+      box-shadow: 0 6px 24px rgba(33, 48, 182, 0.1);
+    }
+
+    .info-icon {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, #ede9fe, #ececec);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1d2e;
+      margin: 0 0 6px;
+    }
+
+    .info-card p {
+      color: #6b7280;
+      font-size: 14px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: white;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, .06);
+      border: 1px solid #f0eeff;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      background: #fafafa;
+    }
+
+    .form-input:focus {
+      border-color: #2126b6;
+      box-shadow: 0 0 0 3px rgba(45, 33, 182, 0.12);
+      background: white;
+    }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #2d21b6, #3a40ed);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: box-shadow .3s ease, transform .3s ease;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 15px rgba(58, 64, 237, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-submit {
+      width: 100%;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 200;
+      background: #166534;
+      color: white;
+      padding: 14px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .location-section {
+      background: var(--ivory);
+      padding: 120px 72px;
+    }
+
+    .location-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .map-frame {
+      aspect-ratio: 1;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(201, 168, 76, 0.3),
+        0 32px 64px rgba(0, 0, 0, 0.12);
+      position: relative;
+    }
+
+    .map-frame::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      filter: sepia(20%) contrast(90%);
+    }
+
+    .ql-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wa-link {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    .wa-link:hover {
+      background: #dcfce7;
+    }
+
+    .wa-icon {
+      background: #dcfce7;
+    }
+
+    .success-msg {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      color: #166534;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .contact-section {
+      padding: 60px 24px 80px;
+    }
+
+    .contact-section__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .contact-info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .contact-info-card {
+      min-width: 0;
+      height: 100%;
+    }
+
+    .contact-info-card .apex-review-card__stars {
+      align-items: flex-start;
+      gap: 14px;
+      color: var(--color-text);
+    }
+
+    .contact-info-card svg {
+      flex: 0 0 auto;
+    }
+
+    .contact-info-card h3 {
+      color: var(--color-text);
+      font-size: 1rem;
+      line-height: 1.3;
+      margin: 0 0 8px;
+    }
+
+    .contact-info-card p {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      margin: 0;
+    }
+
+    .contact-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .contact-form-panel {
+      min-width: 0;
+    }
+
+    .contact-form-panel form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-form-panel .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.45rem, 3vw, 1.8rem);
+      font-weight: 900;
+      color: var(--color-text);
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .location-map {
+      min-width: 0;
+      height: 100%;
+    }
+
+    .location-map .map-frame {
+      min-height: 420px;
+      height: 100%;
+      aspect-ratio: auto;
+      border-radius: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .desktop-only {
+        display: none;
+      }
+
+      .contact-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .location-map .map-frame {
+        min-height: 340px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        padding: 48px 16px;
+      }
+
+      .info-card {
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .form-card {
+        padding: 24px 16px;
+      }
+
+      .contact-section {
+        padding: 44px 16px 60px;
+      }
+
+      .contact-info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-workspace {
+        gap: 20px;
+      }
+
+      .contact-form-panel,
+      .contact-info-card {
+        padding: 20px;
+      }
+
+      .map-box {
+        height: 200px;
+        padding: 16px;
+      }
+
+      .location-map .map-frame {
+        min-height: 260px;
+      }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,400;1,9..144,600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="apex-theme.css" />
+</head>
+
+<body>
+  <nav class="navbar" id="navbar">
+    <a href="home.html" class="logo">
+      <span class="logo-taj">ApexPulse</span>
+      <span class="logo-mahal">Tech</span>
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="About-us.html">About Us</a></li>
+      <li><a href="Contact.html" class="active">Contact</a></li>
+      <li><a href="FAQ.html">FAQ</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="cartButton" type="button" aria-label="Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="21" r="1"></circle>
+          <circle cx="19" cy="21" r="1"></circle>
+          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+
+    </div>
+  </nav>
+
+  <section class="apex-hero" aria-label="Products hero">
+    <div class="apex-hero__inner">
+      <div class="apex-hero__eyebrow animate-on-load delay-3">We're Here to Help</div>
+      <h1 class="apex-hero__title animate-on-load delay-3">
+        Get in Touch <br><em>With Us</em>
+      </h1>
+      <p class="apex-hero__sub animate-on-load delay-3">
+        Have a question about our products, need technical support, or want to get a quote? We'd love to hear from you.
+      </p>
+
+    </div>
+  </section>
+
+
+  <section class="contact-section">
+    <div class="contact-section__inner">
+      <div class="contact-info-grid">
+        <article class="apex-review-card contact-info-card animate-on-load delay-3">
+          <div class="apex-review-card__stars">
+          <div class="info-icon">
+            <svg width="22" height="22" fill="none" stroke="#5b21b6" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 aria-label="5 out of 5 stars">Our Address</h3>
+            <p>123 Gaming Accessory store<br>Lahore, karachi, Pakistan</p>
+          </div>
+          </div>
+        </article>
+        <article class="apex-review-card contact-info-card animate-on-load delay-3">
+          <div class="apex-review-card__stars">
+            <div class="info-icon">
+            <svg width="22" height="22" fill="none" stroke="#5b21b6" stroke-width="2" viewBox="0 0 24 24">
+              <path
+                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            </div>
+            <div>
+              <h3 aria-label="5 out of 5 stars">Phone Number</h3>
+              <p>+92 300 1234567<br>+92 42 1234567</p>
+            </div>
+          </div>
+        </article>
+        <article class="apex-review-card contact-info-card animate-on-load delay-3">
+          <div class="apex-review-card__stars">
+            <div class="info-icon">
+            <svg width="22" height="22" fill="none" stroke="#5b21b6" stroke-width="2" viewBox="0 0 24 24">
+              <path
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            </div>
+            <div>
+              <h3 aria-label="5 out of 5 stars">Email Us</h3>
+              <p>support@ApexPulseTech.com<br>sales@ApexPulseTech.com</p>
+            </div>
+          </div>
+        </article>
+        <article class="apex-review-card contact-info-card animate-on-load delay-3">
+          <div class="apex-review-card__stars">
+            <div class="info-icon">
+            <svg width="22" height="22" fill="none" stroke="#5b21b6" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            </div>
+            <div>
+              <h3 aria-label="5 out of 5 stars">Business Hours</h3>
+              <p>Mon &ndash; Sat: 9:00 AM &ndash; 7:00 PM<br>Sunday: 10:00 AM &ndash; 4:00 PM</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="contact-workspace">
+        <div class="apex-review-card contact-form-panel animate-on-load delay-3">
+          <div class="section-eyebrow">Send a Message</div>
+          <h2 class="section-title">We'll Respond Quickly</h2>
+          <div class="section-divider"></div>
+
+          <div class="success-msg" id="successMsg">
+            &#10003; Thank you! Your message has been received. We'll be in touch within 24 hours.
+          </div>
+          <form id="contactForm" onsubmit="submitForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" >Full Name *</label>
+                <input class="form-input" type="text" id="name" placeholder="Atif Abid" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input class="form-input" type="email" id="email" placeholder="atif@example.com" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input class="form-input" type="tel" id="phone" placeholder="+92 300 0000000">
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject *</label>
+                <select class="form-input" id="subject" required>
+                  <option value="">Select a topic</option>
+                  <option>Product Inquiry</option>
+                  <option>Get a Quote</option>
+                  <option>Technical Support</option>
+                  <option>Warranty Claim</option>
+                  <option>Service Appointment</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea class="form-input" id="message" rows="5" placeholder="Tell us how we can help you..."
+                required></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-submit">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <div class="location-map animate-on-load delay-3">
+          <div class="map-frame">
+            <iframe
+              src="https://www.google.com/maps?q=Saima%20Arabian%20Villas%20Gadap%20Town%2C%20Karachi%2C%20Pakistan&output=embed"
+              title="Apex Plus Tech location map" loading="lazy">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">&#10003; Message sent! We'll get back to you soon.</div>
+
+  <footer class="apex-footer">
+    <div class="apex-footer__inner">
+      <div class="apex-footer__grid">
+
+        <div>
+          <div class="apex-footer__brand-mark" aria-hidden="true">APT</div>
+          <p class="apex-footer__desc">
+            ApexPulse Tech — Karachi's destination for gaming peripherals,
+            monitors, and accessories since 2015.
+          </p>
+          <div class="apex-footer__socials">
+            <a href="https://www.facebook.com/" class="apex-footer__social" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <path d="M18 2h-3a4 4 0 0 0-4 4v3H8v4h3v8h4v-8h3l1-4h-4V6a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/" class="apex-footer__social" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="apex-footer__col-title">Quick Links</h3>
+          <nav class="apex-footer__links" aria-label="Footer navigation">
+            <a href="index.html" class="apex-footer__link">Home</a>
+            <a href="products.html" class="apex-footer__link">Products</a>
+            <a href="Contact.html" class="apex-footer__link">Contact Us</a>
+            <a href="FAQ.html" class="apex-footer__link">FAQ</a>
+          </nav>
+        </div>
+
+        <div>
+          <h3 class="apex-footer__col-title">Contact</h3>
+          <address style="font-style:normal;display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:0.85rem;color:var(--color-text-muted);">Five Star, Karachi, Pakistan</span>
+            <span style="font-size:0.85rem;color:var(--color-text-muted);">+92 (021) 2345-6789</span>
+            <a href="mailto:service@ApexPulseTech.com" class="apex-footer__link"
+              style="color:var(--color-accent);">service@ApexPulseTech.com</a>
+          </address>
+        </div>
+
+      </div>
+
+      <div class="apex-footer__bottom">
+        <p class="apex-footer__copy">© 2026 ApexPulse Tech. All rights reserved.</p>
+        <div class="apex-footer__bottom-links">
+          <a href="products.html" class="apex-footer__link">View Product Catalog</a>
+          <a href="products.html" class="apex-footer__link">Browse Products</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    const searchForm = document.querySelector('.search-container');
+    const cartButton = document.getElementById('cartButton');
+
+    window.addEventListener('scroll', function () {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    hamburger.addEventListener('click', function () {
+      const isOpen = navLinks.classList.toggle('active');
+      hamburger.classList.toggle('active', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    if (searchForm) {
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+      });
+    }
+
+    cartButton.onclick = () => {
+      window.location = 'card.html';
+    };
+
+    function submitForm(e) {
+      e.preventDefault();
+      var successMsg = document.getElementById('successMsg');
+      successMsg.style.display = 'block';
+      document.getElementById('contactForm').reset();
+      var toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(function () { toast.classList.remove('show'); }, 4000);
+      successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* old profileIcon dropdown removed */
+
+
+  </script>
+  <script src="ecommerce.js"></script>
+</body>
+
+</html>
