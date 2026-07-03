@@ -133,7 +133,7 @@
     </div>
 
     <div class="apex-cat-group animate-on-load delay-3">
-      <button class="apex-cat-parent animate-on-load delay-3" onclick="toggleGroup(this,'grp-monitors')" data-group="grp-monitors" aria-expanded="false">
+      <button class="apex-cat-parent animate-on-load delay-3" onclick="toggleGroup(this,'grp-monitors')" data-group="grp-monitors" data-spy-section="monitors" aria-expanded="false">
         <span class="apex-cat-icon animate-on-load delay-3" aria-hidden="true">📺</span>
         Monitors
         <span class="apex-cat-arrow animate-on-load delay-3" aria-hidden="true">›</span>
@@ -145,7 +145,7 @@
     </div>
 
     <div class="apex-cat-group animate-on-load delay-3">
-      <a class="apex-cat-parent animate-on-load delay-3" href="#keyboards">
+      <a class="apex-cat-parent animate-on-load delay-3" href="#keyboards" data-spy-section="keyboards">
         <span class="apex-cat-icon animate-on-load delay-3" aria-hidden="true">⌨️</span>
         Keyboards
         <span class="apex-cat-arrow animate-on-load delay-3" aria-hidden="true">›</span>
@@ -153,7 +153,7 @@
     </div>
 
     <div class="apex-cat-group animate-on-load delay-3">
-      <button class="apex-cat-parent animate-on-load delay-3" onclick="toggleGroup(this,'grp-mouse')" data-group="grp-mouse" aria-expanded="false">
+      <button class="apex-cat-parent animate-on-load delay-3" onclick="toggleGroup(this,'grp-mouse')" data-group="grp-mouse" data-spy-section="mouse" aria-expanded="false">
         <span class="apex-cat-icon animate-on-load delay-3" aria-hidden="true">🖱️</span>
         Mouse
         <span class="apex-cat-arrow animate-on-load delay-3" aria-hidden="true">›</span>
@@ -166,7 +166,7 @@
     </div>
 
     <div class="apex-cat-group animate-on-load delay-3">
-      <a class="apex-cat-parent animate-on-load delay-3" href="#headphones">
+      <a class="apex-cat-parent animate-on-load delay-3" href="#headphones" data-spy-section="headphones">
         <span class="apex-cat-icon animate-on-load delay-3" aria-hidden="true">🎧</span>
         Headphones
         <span class="apex-cat-arrow animate-on-load delay-3" aria-hidden="true">›</span>
@@ -174,7 +174,7 @@
     </div>
 
     <div class="apex-cat-group animate-on-load delay-3">
-      <button class="apex-cat-parent animate-on-load delay-3" onclick="toggleGroup(this,'grp-chairs')" data-group="grp-chairs" aria-expanded="false">
+      <button class="apex-cat-parent animate-on-load delay-3" onclick="toggleGroup(this,'grp-chairs')" data-group="grp-chairs" data-spy-section="chairs" aria-expanded="false">
         <span class="apex-cat-icon animate-on-load delay-3" aria-hidden="true">🪑</span>
         Gaming Chairs
         <span class="apex-cat-arrow animate-on-load delay-3" aria-hidden="true">›</span>
@@ -186,7 +186,7 @@
     </div>
 
     <div class="apex-cat-group animate-on-load delay-3">
-      <button class="apex-cat-parent animate-on-load delay-3" onclick="toggleGroup(this,'grp-cams')" data-group="grp-cams" aria-expanded="false">
+      <button class="apex-cat-parent animate-on-load delay-3" onclick="toggleGroup(this,'grp-cams')" data-group="grp-cams" data-spy-section="cameras" aria-expanded="false">
         <span class="apex-cat-icon animate-on-load delay-3" aria-hidden="true">📷</span>
         Cameras
         <span class="apex-cat-arrow animate-on-load delay-3" aria-hidden="true">›</span>
@@ -1050,21 +1050,56 @@ function showToast(msg) {
 }
 
 /* ── Scroll spy (sidebar active state) ─────── */
-const sections = document.querySelectorAll('.apex-section[id], .apex-subsection-label[id]');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 130) current = s.id; });
-  document.querySelectorAll('.apex-cat-child, .apex-cat-parent').forEach(a => {
-    const href = a.getAttribute('href');
-    const group = a.dataset.group;
-    const isParentActive =
-      (current === 'monitors' && group === 'grp-monitors') ||
-      (current === 'mouse' && group === 'grp-mouse') ||
-      ((current === 'chairs' || current.startsWith('chairs-')) && group === 'grp-chairs') ||
-      ((current === 'cameras' || current.startsWith('cam-')) && group === 'grp-cams');
-    a.classList.toggle('is-active', href === '#' + current || isParentActive);
+const sectionSpyMap = {
+  monitors: ['monitors', 'monitors-smart', 'monitors-standard'],
+  keyboards: ['keyboards'],
+  mouse: ['mouse', 'mouse-razer', 'mouse-redragon', 'mouse-logitech'],
+  chairs: ['chairs', 'chairs-office', 'chairs-gaming'],
+  cameras: ['cameras', 'cam-sony', 'cam-logitech']
+};
+const spySections = Object.values(sectionSpyMap)
+  .flat()
+  .map(id => document.getElementById(id))
+  .filter(Boolean);
+const sidebarParents = document.querySelectorAll('.apex-cat-parent[data-spy-section]');
+const sidebarLinks = document.querySelectorAll('.apex-cat-child[href^="#"]');
+
+function setActiveCategory(sectionId) {
+  let activeParent = '';
+  Object.entries(sectionSpyMap).forEach(([parent, ids]) => {
+    if (ids.includes(sectionId)) activeParent = parent;
   });
-}, { passive: true });
+  sidebarParents.forEach(item => {
+    item.classList.toggle('is-active', item.dataset.spySection === activeParent);
+  });
+  sidebarLinks.forEach(link => {
+    const href = link.getAttribute('href').slice(1);
+    link.classList.toggle('is-active', href === sectionId);
+  });
+}
+
+function updateActiveCategory() {
+  const viewportAnchor = window.innerHeight * 0.38;
+  let current = spySections[0]?.id || '';
+  spySections.forEach(section => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= viewportAnchor && rect.bottom > 96) current = section.id;
+  });
+  if (current) setActiveCategory(current);
+}
+
+if ('IntersectionObserver' in window) {
+  const spyObserver = new IntersectionObserver(entries => {
+    const visible = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top))[0];
+    if (visible) setActiveCategory(visible.target.id);
+  }, { rootMargin: '-28% 0px -58% 0px', threshold: [0, 0.12, 0.3] });
+  spySections.forEach(section => spyObserver.observe(section));
+}
+window.addEventListener('scroll', updateActiveCategory, { passive: true });
+window.addEventListener('resize', updateActiveCategory);
+updateActiveCategory();
 
 document.querySelectorAll('.apex-cat-child').forEach(link => {
   link.addEventListener('click', function(e) {
